@@ -86,11 +86,12 @@ pub fn gpus() -> Vec<Gpu> {
     found
 }
 
-pub fn active_mode(gpus: &[Gpu]) -> Option<Mode> {
+pub fn active_mode(gpus: &[Gpu], applied: Option<Mode>) -> Option<Mode> {
     let integrated = gpus.iter().any(|g| g.integrated);
     let discrete = gpus.iter().any(|g| !g.integrated);
     match (integrated, discrete) {
-        (true, true) => Some(Mode::Hybrid),
+        // Some BIOS versions keep the integrated GPU on the bus in discrete mode.
+        (true, true) => applied.or(Some(Mode::Hybrid)),
         (false, true) => Some(Mode::Discrete),
         (true, false) => Some(Mode::Integrated),
         (false, false) => None,

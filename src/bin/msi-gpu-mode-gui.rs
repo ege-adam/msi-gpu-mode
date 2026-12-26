@@ -49,7 +49,7 @@ impl App {
             .as_ref()
             .map(|var| system::concerns(&machine, var))
             .unwrap_or_default();
-        let active = system::active_mode(&system::gpus());
+        let active = system::active_mode(&system::gpus(), stored.as_ref().ok().map(ModeVar::applied));
         Self {
             active,
             selected: active,

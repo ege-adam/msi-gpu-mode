@@ -30,6 +30,7 @@ Only the two request bits are changed. The rest of the variable is written back 
 | --- | --- | --- | --- | --- |
 | Vector 16 HX A13VHG | MS-15M1 | E15M1IMS.90D | Switch to discrete confirmed. Hybrid and integrated not tried yet. | [ege-adam](https://github.com/ege-adam) |
 | Katana 15 B12VGK | MS-1585 | E1585IMS.30B | All three modes confirmed. | [DaveBeat64](https://github.com/DaveBeat64), [#1](https://github.com/ege-adam/msi-gpu-mode/issues/1) |
+| Katana 15 B12VGK | MS-1585 | E1585IMS.31A | Discrete confirmed. The integrated GPU stays on the PCI bus in that mode. | [vengaunt](https://github.com/vengaunt), [#1](https://github.com/ege-adam/msi-gpu-mode/issues/1) |
 | Katana 17 B12UCR | MS-17L5 | E17L5IMS.315 | Hybrid confirmed (stock was discrete only). dGPU sleeps in hybrid: P8, 8 MiB idle. | [aasb13](https://github.com/aasb13), [#3](https://github.com/ege-adam/msi-gpu-mode/issues/3), [#4](https://github.com/ege-adam/msi-gpu-mode/pull/4) |
 
 Other MSI laptops with a GPU switch in MSI Center may work the same way, but they are untested. On an untested board the tool only writes with `--force` (CLI) or the confirmation checkbox (GUI). It never writes if the variable does not parse.

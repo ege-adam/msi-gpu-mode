@@ -55,7 +55,7 @@ fn status() -> Result<(), Error> {
         println!("support:    untested ({})", concerns.join("; "));
     }
     let names: Vec<_> = gpus.iter().map(|g| g.vendor_name()).collect();
-    match system::active_mode(&gpus) {
+    match system::active_mode(&gpus, Some(var.applied())) {
         Some(mode) => println!("active:     {mode} ({})", names.join(" + ")),
         None => println!("active:     unknown, no GPU found on the PCI bus"),
     }
